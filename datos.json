@@ -1,85 +1,80 @@
 {
- "generado": "2026-12-07T13:48+00:00",
+ "generado": "2026-12-08T04:28+00:00",
  "fechas": [
-  "2026-12-06",
   "2026-12-07",
   "2026-12-08",
-  "2026-12-09"
+  "2026-12-09",
+  "2026-12-10"
  ],
  "fuentes": "Viento: MET Norway (CC BY 4.0). Olas: Copernicus Marine Service.",
  "zonas": {
   "huelva": [
    {
-    "fecha": "2026-12-06",
-    "viento": 31.3,
-    "ola": 0.37
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 32.4,
-    "ola": 0.55
+    "ola": 0.52
    },
    {
     "fecha": "2026-12-08",
     "viento": 25.9,
-    "ola": 0.43
+    "ola": 0.42
    },
    {
     "fecha": "2026-12-09",
-    "viento": 18.0,
-    "ola": 0.3
+    "viento": 16.9,
+    "ola": 0.33
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 17.3,
+    "ola": 0.23
    }
   ],
   "cadiz": [
    {
-    "fecha": "2026-12-06",
-    "viento": 28.4,
-    "ola": 0.58
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 36.7,
-    "ola": 0.64
+    "ola": 0.68
    },
    {
     "fecha": "2026-12-08",
     "viento": 28.1,
-    "ola": 0.52
+    "ola": 0.57
    },
    {
     "fecha": "2026-12-09",
-    "viento": 24.1,
-    "ola": 0.53
+    "viento": 21.6,
+    "ola": 0.51
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 17.3,
+    "ola": 0.58
    }
   ],
   "malaga": [
    {
-    "fecha": "2026-12-06",
-    "viento": 24.8,
-    "ola": 0.43
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 17.6,
-    "ola": 1.28
+    "ola": 1.37
    },
    {
     "fecha": "2026-12-08",
     "viento": 14.4,
-    "ola": 1.28
+    "ola": 1.38
    },
    {
     "fecha": "2026-12-09",
-    "viento": 12.2,
-    "ola": 0.73
+    "viento": 11.9,
+    "ola": 0.76
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 10.4,
+    "ola": 0.22
    }
   ],
   "almeria": [
-   {
-    "fecha": "2026-12-06",
-    "viento": 37.8,
-    "ola": 0.91
-   },
    {
     "fecha": "2026-12-07",
     "viento": 46.1,
@@ -88,152 +83,152 @@
    {
     "fecha": "2026-12-08",
     "viento": 38.9,
-    "ola": 1.2
-   },
-   {
-    "fecha": "2026-12-09",
-    "viento": 30.6,
-    "ola": 0.71
-   }
-  ],
-  "alicante": [
-   {
-    "fecha": "2026-12-06",
-    "viento": 39.6,
-    "ola": 1.38
-   },
-   {
-    "fecha": "2026-12-07",
-    "viento": 40.0,
-    "ola": 1.5
-   },
-   {
-    "fecha": "2026-12-08",
-    "viento": 37.1,
-    "ola": 1.52
-   },
-   {
-    "fecha": "2026-12-09",
-    "viento": 28.4,
-    "ola": 0.62
-   }
-  ],
-  "levante": [
-   {
-    "fecha": "2026-12-06",
-    "viento": 43.2,
-    "ola": 1.32
-   },
-   {
-    "fecha": "2026-12-07",
-    "viento": 39.2,
-    "ola": 1.66
-   },
-   {
-    "fecha": "2026-12-08",
-    "viento": 22.7,
-    "ola": 0.94
-   },
-   {
-    "fecha": "2026-12-09",
-    "viento": 17.3,
-    "ola": 0.39
-   }
-  ],
-  "castellon": [
-   {
-    "fecha": "2026-12-06",
-    "viento": 43.6,
-    "ola": 1.8
-   },
-   {
-    "fecha": "2026-12-07",
-    "viento": 47.2,
-    "ola": 1.97
-   },
-   {
-    "fecha": "2026-12-08",
-    "viento": 16.2,
-    "ola": 0.69
-   },
-   {
-    "fecha": "2026-12-09",
-    "viento": 14.4,
-    "ola": 0.35
-   }
-  ],
-  "tarragona": [
-   {
-    "fecha": "2026-12-06",
-    "viento": 37.8,
-    "ola": 1.5
-   },
-   {
-    "fecha": "2026-12-07",
-    "viento": 28.4,
-    "ola": 1.43
-   },
-   {
-    "fecha": "2026-12-08",
-    "viento": 27.0,
-    "ola": 0.54
-   },
-   {
-    "fecha": "2026-12-09",
-    "viento": 24.1,
-    "ola": 0.57
-   }
-  ],
-  "barcelona": [
-   {
-    "fecha": "2026-12-06",
-    "viento": 40.7,
-    "ola": 1.7
-   },
-   {
-    "fecha": "2026-12-07",
-    "viento": 33.8,
-    "ola": 1.21
-   },
-   {
-    "fecha": "2026-12-08",
-    "viento": 17.3,
-    "ola": 0.52
+    "ola": 1.31
    },
    {
     "fecha": "2026-12-09",
     "viento": 22.0,
-    "ola": 0.62
+    "ola": 0.71
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 13.0,
+    "ola": 0.3
+   }
+  ],
+  "alicante": [
+   {
+    "fecha": "2026-12-07",
+    "viento": 40.0,
+    "ola": 1.38
+   },
+   {
+    "fecha": "2026-12-08",
+    "viento": 37.1,
+    "ola": 1.37
+   },
+   {
+    "fecha": "2026-12-09",
+    "viento": 25.9,
+    "ola": 0.54
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 24.1,
+    "ola": 0.69
+   }
+  ],
+  "levante": [
+   {
+    "fecha": "2026-12-07",
+    "viento": 39.2,
+    "ola": 1.64
+   },
+   {
+    "fecha": "2026-12-08",
+    "viento": 22.7,
+    "ola": 0.9
+   },
+   {
+    "fecha": "2026-12-09",
+    "viento": 16.9,
+    "ola": 0.45
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 24.5,
+    "ola": 0.55
+   }
+  ],
+  "castellon": [
+   {
+    "fecha": "2026-12-07",
+    "viento": 47.2,
+    "ola": 2.02
+   },
+   {
+    "fecha": "2026-12-08",
+    "viento": 16.2,
+    "ola": 0.68
+   },
+   {
+    "fecha": "2026-12-09",
+    "viento": 13.7,
+    "ola": 0.41
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 15.5,
+    "ola": 0.52
+   }
+  ],
+  "tarragona": [
+   {
+    "fecha": "2026-12-07",
+    "viento": 28.4,
+    "ola": 1.31
+   },
+   {
+    "fecha": "2026-12-08",
+    "viento": 27.7,
+    "ola": 0.56
+   },
+   {
+    "fecha": "2026-12-09",
+    "viento": 23.8,
+    "ola": 0.38
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 33.5,
+    "ola": 0.63
+   }
+  ],
+  "barcelona": [
+   {
+    "fecha": "2026-12-07",
+    "viento": 33.8,
+    "ola": 1.18
+   },
+   {
+    "fecha": "2026-12-08",
+    "viento": 18.4,
+    "ola": 0.58
+   },
+   {
+    "fecha": "2026-12-09",
+    "viento": 21.6,
+    "ola": 0.65
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 27.4,
+    "ola": 0.7
    }
   ],
   "galicia": [
    {
-    "fecha": "2026-12-06",
-    "viento": 25.2,
-    "ola": 2.39
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 24.5,
-    "ola": 1.43
+    "ola": 1.39
    },
    {
     "fecha": "2026-12-08",
     "viento": 17.6,
-    "ola": 1.21
+    "ola": 1.03
    },
    {
     "fecha": "2026-12-09",
-    "viento": 27.0,
-    "ola": 1.6
+    "viento": 22.3,
+    "ola": 1.42
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 24.5,
+    "ola": 1.83
    }
   ],
   "lugo": [
-   {
-    "fecha": "2026-12-06",
-    "viento": 36.0,
-    "ola": 2.1
-   },
    {
     "fecha": "2026-12-07",
     "viento": 28.8,
@@ -242,42 +237,42 @@
    {
     "fecha": "2026-12-08",
     "viento": 26.3,
-    "ola": 0.98
+    "ola": 1.04
    },
    {
     "fecha": "2026-12-09",
-    "viento": 26.3,
-    "ola": 1.32
+    "viento": 26.6,
+    "ola": 1.23
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 23.8,
+    "ola": 1.56
    }
   ],
   "asturias": [
    {
-    "fecha": "2026-12-06",
-    "viento": 29.5,
-    "ola": 1.9
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 27.4,
-    "ola": 1.46
+    "ola": 1.47
    },
    {
     "fecha": "2026-12-08",
-    "viento": 20.2,
-    "ola": 0.92
+    "viento": 20.9,
+    "ola": 0.96
    },
    {
     "fecha": "2026-12-09",
-    "viento": 16.6,
-    "ola": 1.1
+    "viento": 22.3,
+    "ola": 0.97
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 18.7,
+    "ola": 1.31
    }
   ],
   "cantabrico": [
-   {
-    "fecha": "2026-12-06",
-    "viento": 27.4,
-    "ola": 1.96
-   },
    {
     "fecha": "2026-12-07",
     "viento": 32.8,
@@ -286,24 +281,24 @@
    {
     "fecha": "2026-12-08",
     "viento": 13.3,
-    "ola": 0.92
+    "ola": 0.95
    },
    {
     "fecha": "2026-12-09",
-    "viento": 12.2,
-    "ola": 1.16
+    "viento": 16.9,
+    "ola": 1.02
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 23.8,
+    "ola": 1.58
    }
   ],
   "euskadi": [
    {
-    "fecha": "2026-12-06",
-    "viento": 24.5,
-    "ola": 1.92
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 23.0,
-    "ola": 1.54
+    "ola": 1.55
    },
    {
     "fecha": "2026-12-08",
@@ -312,130 +307,130 @@
    },
    {
     "fecha": "2026-12-09",
-    "viento": 19.4,
-    "ola": 1.13
+    "viento": 18.4,
+    "ola": 0.92
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 30.2,
+    "ola": 1.5
    }
   ],
   "pt_norte": [
    {
-    "fecha": "2026-12-06",
-    "viento": 22.7,
-    "ola": 2.18
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 26.3,
-    "ola": 1.49
+    "ola": 1.46
    },
    {
     "fecha": "2026-12-08",
-    "viento": 20.5,
-    "ola": 1.13
+    "viento": 23.0,
+    "ola": 1.02
    },
    {
     "fecha": "2026-12-09",
-    "viento": 17.6,
-    "ola": 1.51
+    "viento": 16.2,
+    "ola": 1.38
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 14.0,
+    "ola": 1.73
    }
   ],
   "pt_sur": [
    {
-    "fecha": "2026-12-06",
-    "viento": 22.7,
-    "ola": 0.71
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 30.2,
-    "ola": 0.81
+    "ola": 0.77
    },
    {
     "fecha": "2026-12-08",
     "viento": 26.6,
-    "ola": 0.9
+    "ola": 0.96
    },
    {
     "fecha": "2026-12-09",
-    "viento": 22.3,
-    "ola": 0.68
+    "viento": 22.0,
+    "ola": 0.65
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 20.5,
+    "ola": 0.6
    }
   ],
   "ma_norte": [
    {
-    "fecha": "2026-12-06",
-    "viento": 25.6,
+    "fecha": "2026-12-07",
+    "viento": 30.2,
     "ola": 1.38
    },
    {
-    "fecha": "2026-12-07",
-    "viento": 30.2,
-    "ola": 1.32
-   },
-   {
     "fecha": "2026-12-08",
-    "viento": 34.2,
+    "viento": 36.4,
     "ola": 1.07
    },
    {
     "fecha": "2026-12-09",
-    "viento": 28.1,
-    "ola": 1.13
+    "viento": 28.8,
+    "ola": 1.09
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 27.4,
+    "ola": 1.09
    }
   ],
   "ma_sur": [
    {
-    "fecha": "2026-12-06",
-    "viento": 26.6,
-    "ola": 1.5
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 24.8,
-    "ola": 1.5
+    "ola": 1.51
    },
    {
     "fecha": "2026-12-08",
-    "viento": 26.3,
-    "ola": 1.36
+    "viento": 27.4,
+    "ola": 1.33
    },
    {
     "fecha": "2026-12-09",
-    "viento": 29.2,
-    "ola": 1.15
+    "viento": 27.4,
+    "ola": 1.22
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 26.6,
+    "ola": 1.2
    }
   ],
   "francia": [
    {
-    "fecha": "2026-12-06",
-    "viento": 32.4,
-    "ola": 0.89
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 29.5,
-    "ola": 0.67
+    "ola": 0.71
    },
    {
     "fecha": "2026-12-08",
-    "viento": 40.0,
-    "ola": 1.39
+    "viento": 42.1,
+    "ola": 1.37
    },
    {
     "fecha": "2026-12-09",
-    "viento": 52.9,
-    "ola": 1.91
+    "viento": 51.8,
+    "ola": 1.99
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 50.0,
+    "ola": 1.72
    }
   ],
   "it_almeja": [
    {
-    "fecha": "2026-12-06",
-    "viento": 38.2,
-    "ola": 1.39
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 33.5,
-    "ola": 1.1
+    "ola": 1.14
    },
    {
     "fecha": "2026-12-08",
@@ -444,146 +439,125 @@
    },
    {
     "fecha": "2026-12-09",
-    "viento": 13.0,
-    "ola": 0.06
+    "viento": 13.7,
+    "ola": 0.07
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 12.6,
+    "ola": 0.04
    }
   ],
   "it_adriatico": [
    {
-    "fecha": "2026-12-06",
-    "viento": 29.9,
-    "ola": 1.38
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 28.8,
-    "ola": 1.01
+    "ola": 1.04
    },
    {
     "fecha": "2026-12-08",
     "viento": 32.4,
-    "ola": 0.98
+    "ola": 0.91
    },
    {
     "fecha": "2026-12-09",
-    "viento": 19.8,
-    "ola": 0.19
+    "viento": 16.6,
+    "ola": 0.24
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 18.0,
+    "ola": 0.4
    }
   ],
   "it_adriatico_sur": [
    {
-    "fecha": "2026-12-06",
-    "viento": 33.8,
-    "ola": 1.92
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 25.6,
-    "ola": 1.32
+    "ola": 1.75
    },
    {
     "fecha": "2026-12-08",
-    "viento": 30.6,
-    "ola": 0.72
+    "viento": 31.0,
+    "ola": 0.83
    },
    {
     "fecha": "2026-12-09",
-    "viento": 23.8,
-    "ola": 0.46
+    "viento": 22.7,
+    "ola": 0.45
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 20.2,
+    "ola": 0.3
    }
   ],
   "it_tirreno": [
    {
-    "fecha": "2026-12-06",
-    "viento": 46.8,
-    "ola": 1.4
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 38.9,
-    "ola": 1.19
+    "ola": 1.2
    },
    {
     "fecha": "2026-12-08",
     "viento": 20.9,
-    "ola": 0.5
+    "ola": 0.6
    },
    {
     "fecha": "2026-12-09",
     "viento": 22.3,
-    "ola": 0.61
+    "ola": 0.59
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 19.4,
+    "ola": 1.08
    }
   ],
   "it_sicilia": [
    {
-    "fecha": "2026-12-06",
-    "viento": 24.8,
-    "ola": 0.41
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 31.0,
-    "ola": 0.49
+    "ola": 0.46
    },
    {
     "fecha": "2026-12-08",
     "viento": 28.4,
-    "ola": 0.75
+    "ola": 0.71
    },
    {
     "fecha": "2026-12-09",
-    "viento": 34.6,
-    "ola": 1.88
+    "viento": 28.4,
+    "ola": 0.82
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 33.1,
+    "ola": 1.82
    }
   ],
   "mauritania": [
    {
-    "fecha": "2026-12-06",
-    "viento": 36.0,
-    "ola": 2.07
-   },
-   {
     "fecha": "2026-12-07",
     "viento": 36.4,
-    "ola": 2.06
+    "ola": 2.26
    },
    {
     "fecha": "2026-12-08",
     "viento": 33.1,
-    "ola": 1.9
+    "ola": 2.02
    },
    {
     "fecha": "2026-12-09",
-    "viento": 30.2,
-    "ola": 1.64
+    "viento": 30.6,
+    "ola": 1.61
+   },
+   {
+    "fecha": "2026-12-10",
+    "viento": 27.0,
+    "ola": 1.76
    }
   ]
  },
- "errores": [
-  "olas huelva: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas cadiz: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas malaga: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas almeria: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas alicante: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas levante: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas castellon: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas tarragona: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas barcelona: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas galicia: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas lugo: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas asturias: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas cantabrico: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas euskadi: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas pt_norte: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas pt_sur: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas ma_norte: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas ma_sur: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas francia: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas it_almeja: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas it_adriatico: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas it_adriatico_sur: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas it_tirreno: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas it_sicilia: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do",
-  "olas mauritania: Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do"
- ]
+ "errores": []
 }
