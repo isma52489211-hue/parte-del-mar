@@ -1,17 +1,14 @@
-# Avisos por Telegram con la previsión de pesca, dos veces al día en hora española:
-#   11:31 -> antes de empezar a comprar por WhatsApp (desde las 12:30)
-#   19:46 -> previsión actualizada antes del cierre de WhatsApp (21:00) y del Merca (4:30)
-# GitHub programa en hora UTC: cada aviso tiene una línea para invierno y otra para verano,
-# y robot/aviso.js solo envía la que corresponde ese día. GitHub puede retrasar unos minutos.
+# Avisos de Telegram enviados desde GitHub: solo de RESERVA.
+# GitHub retrasa estas tareas entre 1 y 22 horas (medido en diciembre de 2026), así que los
+# avisos puntuales los envía Google (robot/google.gs). Cuando Google esté en marcha,
+# se quita "schedule" para no recibirlos por duplicado.
 # También se puede lanzar a mano desde la pestaña "Actions" (envía un aviso de prueba).
 name: Aviso diario Telegram
 
 on:
   schedule:
-    - cron: "31 10 * * *"   # mediodía, invierno
-    - cron: "31 9 * * *"    # mediodía, verano
-    - cron: "46 18 * * *"   # tarde, invierno
-    - cron: "46 17 * * *"   # tarde, verano
+    - cron: "31 9 * * *"
+    - cron: "46 17 * * *"
   workflow_dispatch:
 
 permissions:
