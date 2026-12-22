@@ -467,6 +467,8 @@
               <span class="flecha">›</span>
             </button>
             <div class="detalle">
+              ${o && o.cambio !== null ? `<div class="motivo"><small>Lo habitual en tu registro: <strong>${o.habitual.toLowerCase()}</strong>.
+                ${o.cambio > 0 ? "Sube porque el mar está mucho mejor de lo normal." : o.cambio < 0 ? "Baja porque el mar o las vedas están mucho peor de lo normal." : "Hoy no hay nada que lo cambie."}</small></div>` : ""}
               <div class="motivo"><small>Pescado el ${L.larga(pesca)}:</small></div>
               ${motivos}
             </div>
@@ -476,8 +478,10 @@
       // Consejo: si el día siguiente al elegido va a faltar algo, conviene adelantar compra
       const siguientePesca = L.sumarDias(pesca, 1);
       const faltara = !datos.fechas.includes(siguientePesca) ? [] : L.ESPECIES.filter(e => {
+        // Solo avisa si empeora: lo que casi nunca llega no es noticia
         const o = L.ofertaEspecie(e, datos.zonas, siguientePesca);
-        return o && o.nivel === "nada";
+        const antes = L.ofertaEspecie(e, datos.zonas, pesca);
+        return o && antes && o.nivel === "nada" && antes.nivel !== "nada";
       }).map(e => e.nombre.toLowerCase());
       document.getElementById("consejo").innerHTML = faltara.length
         ? `👉 El ${L.larga(L.sumarDias(llegadaElegida, 1))} faltará <strong>${faltara.join(", ")}</strong>: valora comprar de más.`
@@ -581,6 +585,7 @@
       const registro = leer("pdm-registro");
       const predicciones = leer("pdm-predicciones");
       let total = 0, aciertos = 0;
+      const DESDE = "2026-12-24";   // llegadas ya previstas con el registro: las anteriores usaban las reglas viejas
       const porDia = [];
 
       Object.keys(registro).sort().reverse().forEach(fecha => {
@@ -591,13 +596,13 @@
           t++;
           if (prediccion[especie] === registro[fecha][especie]) a++;
         });
-        total += t; aciertos += a;
+        if (fecha >= DESDE) { total += t; aciertos += a; }
         porDia.push(`<li>${L.larga(fecha)}: ${t ? `${a} de ${t} aciertos` : "apuntado, sin previsión guardada para comparar"}</li>`);
       });
 
       document.getElementById("aciertos").textContent = total
-        ? `Aciertos: ${aciertos} de ${total} (${Math.round(100 * aciertos / total)} %)`
-        : "Aún no hay aciertos que contar.";
+        ? `Aciertos desde la mejora: ${aciertos} de ${total} (${Math.round(100 * aciertos / total)} %)`
+        : "Aún no hay aciertos que contar desde la mejora del 23 de diciembre.";
       document.getElementById("historial").innerHTML = porDia.slice(0, 7).join("")
         || "<li>Apunta hoy y mañana para empezar a comparar.</li>";
     }
@@ -642,6 +647,17 @@
     }
 
     // Devuelve una copia de la configuración con los pesos marcados en este móvil
+    let historico = {};           // tiempo de los días pasados (historico.json)
+
+    // Crea la lógica con los pesos de este móvil y con lo habitual según su registro.
+    // Si este móvil aún no tiene bastantes días apuntados, vale lo habitual de config.json.
+    function prepararLogica() {
+      const config = aplicarPesos(configOriginal);
+      const propia = crearLogica(config).calibrar(leer("pdm-registro"), historico);
+      config.calibracion = Object.assign({}, config.calibracion, propia);
+      return crearLogica(config);
+    }
+
     function aplicarPesos(config) {
       const copia = JSON.parse(JSON.stringify(config));
       const marcas = leer("pdm-orden");
@@ -663,7 +679,7 @@
       todas[especieId] = m;
       guardar("pdm-orden", todas);
       // Recalcular toda la app con los pesos nuevos
-      L = crearLogica(aplicarPesos(configOriginal));
+      L = prepararLogica();
       guardarPredicciones();
       pintarCompra();
       pintarPesos();
@@ -770,8 +786,11 @@
         return;
       }
 
+      // Sin historial la app funciona igual, con lo habitual guardado en config.json
+      historico = await cargarJSON("historico.json").catch(() => ({}));
+
       configOriginal = config;
-      L = crearLogica(aplicarPesos(config));
+      L = prepararLogica();
       guardarPredicciones();
       pintarCompra();
       pintarZonas();

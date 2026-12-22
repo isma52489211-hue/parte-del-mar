@@ -11,6 +11,7 @@ function crearLogica(config) {
   const ESPECIES = config.especies;
   const VEDAS = config.vedas.lista;
   const LIMITES = config.limites;
+  const CALIBRACION = config.calibracion || {};   // lo habitual de cada especie (ver "calibrar")
 
   const DIAS  = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
   const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -96,25 +97,27 @@ function crearLogica(config) {
 
   // ---------- Semáforo ----------
 
-  function colorTiempo(viento, ola) {
+  // Cada arte puede tener límites propios (p. ej. el arrastre aguanta más mar que el cerco)
+  function colorTiempo(viento, ola, arte) {
+    const LIM = Object.assign({}, LIMITES, arte && ARTES[arte].limites);
     const motivos = [];
     let color = "verde";
     const subir = (c, m) => { motivos.push(m); if (ORDEN[c] > ORDEN[color]) color = c; };
 
     if (viento === null || viento === undefined) subir("amarillo", "sin dato de viento");
-    else if (viento >= LIMITES.vientoRojo) subir("rojo", "viento fuerte");
-    else if (viento >= LIMITES.vientoAmarillo) subir("amarillo", "viento fresco");
+    else if (viento >= LIM.vientoRojo) subir("rojo", "viento fuerte");
+    else if (viento >= LIM.vientoAmarillo) subir("amarillo", "viento fresco");
 
     if (ola === null || ola === undefined) subir("amarillo", "sin dato de ola");
-    else if (ola >= LIMITES.olaRoja) subir("rojo", "mar gruesa");
-    else if (ola >= LIMITES.olaAmarilla) subir("amarillo", "marejada fuerte");
+    else if (ola >= LIM.olaRoja) subir("rojo", "mar gruesa");
+    else if (ola >= LIM.olaAmarilla) subir("amarillo", "marejada fuerte");
 
     return { color, motivos };
   }
 
   // Color de un arte en una zona y un día: tiempo + veda + luna + fin de semana
   function colorArte(zona, arte, dia, especieId) {
-    const t = colorTiempo(dia.viento, dia.ola);
+    const t = colorTiempo(dia.viento, dia.ola, arte);
     let color = t.color;
     const motivos = [...t.motivos];
     const subir = (c, m) => { motivos.push(m); if (ORDEN[c] > ORDEN[color]) color = c; };
@@ -133,11 +136,11 @@ function crearLogica(config) {
     return { color, texto, motivos };
   }
 
-  // Oferta prevista de una especie en una fecha: media PONDERADA de sus zonas
-  // (verde = 1, amarillo = 0,5, rojo = 0). Cada origen es [zona, arte, peso];
-  // el peso es opcional (1 si no se pone): las zonas que más te abastecen pesan más.
+  // SEÑAL de una especie en una fecha: de 0 (nadie sale) a 1 (salen todos).
+  // Es la media PONDERADA de sus zonas (verde = 1, amarillo = 0,5, rojo = 0).
+  // Cada origen es [zona, arte, peso]; el peso es opcional (1 si no se pone).
   // datosPorZona = { zonaId: [días] }
-  function ofertaEspecie(especie, datosPorZona, fecha) {
+  function senalEspecie(especie, datosPorZona, fecha) {
     let suma = 0, pesos = 0;
     especie.origen.forEach(([zonaId, arte, peso = 1]) => {
       const dia = (datosPorZona[zonaId] || []).find(d => d.fecha === fecha);
@@ -147,18 +150,64 @@ function crearLogica(config) {
       suma += { verde: 1, amarillo: 0.5, rojo: 0 }[c] * peso;
       pesos += peso;
     });
-    if (!pesos) return null;
-    const media = suma / pesos;
-    if (media >= 0.67) return { nivel: "bien", texto: "Hay",       color: "verde" };
-    if (media >= 0.34) return { nivel: "poco", texto: "Poco",      color: "amarillo" };
-    return                   { nivel: "nada", texto: "Casi nada", color: "rojo" };
+    return pesos ? suma / pesos : null;
+  }
+
+  const NIVELES = [
+    { nivel: "nada", texto: "Casi nada", color: "rojo" },
+    { nivel: "poco", texto: "Poco",      color: "amarillo" },
+    { nivel: "bien", texto: "Hay",       color: "verde" }
+  ];
+  const VALOR = { nada: 0, poco: 1, bien: 2 };
+
+  // Cuánto tiene que apartarse la señal de lo normal para cambiar la previsión
+  const UMBRAL_CAMBIO = 0.35;
+
+  // Oferta prevista de una especie. Se parte de LO HABITUAL en el Merca según el
+  // registro, y se sube o baja un escalón solo si el mar y las vedas están claramente
+  // mejor o peor que en los días registrados. Sin registro, se usa solo la señal.
+  function ofertaEspecie(especie, datosPorZona, fecha) {
+    const senal = senalEspecie(especie, datosPorZona, fecha);
+    if (senal === null) return null;
+    const c = CALIBRACION[especie.id];
+    if (!c) return Object.assign({ cambio: null }, NIVELES[senal >= 0.67 ? 2 : senal >= 0.34 ? 1 : 0]);
+    const habitual = Math.round(c.media);
+    const diferencia = senal - c.senal;
+    const cambio = diferencia >= UMBRAL_CAMBIO ? 1 : diferencia <= -UMBRAL_CAMBIO ? -1 : 0;
+    const final = Math.max(0, Math.min(2, habitual + cambio));
+    return Object.assign({ cambio, habitual: NIVELES[habitual].texto }, NIVELES[final]);
+  }
+
+  // Calcula lo habitual a partir de un registro { fecha: { especieId: "bien|poco|nada" } }
+  // y del historial de tiempo { fechaDePesca: { zonaId: [viento, ola] } }.
+  // Solo devuelve especies con un mínimo de días apuntados.
+  const MINIMO_DIAS = 5;
+  function calibrar(registro, historico) {
+    const calibracion = {};
+    ESPECIES.forEach(especie => {
+      let suma = 0, sumaSenal = 0, dias = 0;
+      Object.keys(registro).forEach(llegada => {
+        const v = VALOR[registro[llegada][especie.id]];
+        const pesca = sumarDias(llegada, -1), tiempo = historico[pesca];
+        if (v === undefined || !tiempo) return;
+        const zonas = {};
+        Object.keys(tiempo).forEach(z => { zonas[z] = [{ fecha: pesca, viento: tiempo[z][0], ola: tiempo[z][1] }]; });
+        const senal = senalEspecie(especie, zonas, pesca);
+        if (senal === null) return;
+        suma += v; sumaSenal += senal; dias++;
+      });
+      if (dias >= MINIMO_DIAS) calibracion[especie.id] = {
+        media: Math.round(100 * suma / dias) / 100, senal: Math.round(100 * sumaSenal / dias) / 100, dias
+      };
+    });
+    return calibracion;
   }
 
   return {
     ARTES, ZONAS, ESPECIES, VEDAS, LIMITES,
     aFecha, aTexto, sumarDias, corta, larga,
     cercaDeLunaLlena, vedaActiva, buscarVeda, vedasDeEspecie, cambiosDeVeda,
-    colorTiempo, colorArte, ofertaEspecie
+    colorTiempo, colorArte, senalEspecie, ofertaEspecie, calibrar
   };
 }
 

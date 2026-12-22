@@ -13,7 +13,7 @@
     "_nota": "luna y finDeSemana están SIN CONFIRMAR: el registro de Mercacórdoba dirá si aciertan.",
     "cerco": {"nombre": "Cerco", "luna": true, "finDeSemana": true},
     "volante": {"nombre": "Volante", "luna": false, "finDeSemana": false},
-    "arrastre": {"nombre": "Arrastre", "luna": false, "finDeSemana": true},
+    "arrastre": {"nombre": "Arrastre", "luna": false, "finDeSemana": true, "limites": {"vientoAmarillo": 50, "vientoRojo": 62, "olaAmarilla": 2.5, "olaRoja": 3.5}},
     "marisqueo": {"nombre": "Marisqueo", "luna": false, "finDeSemana": false}
   },
 
@@ -58,6 +58,20 @@
     {"id": "gamba", "nombre": "Gamba fresca", "origen": [["huelva", "arrastre", 3], ["castellon", "arrastre", 1], ["levante", "arrastre", 1], ["alicante", "arrastre", 1]]}
   ],
 
+  "calibracion": {
+    "_ayuda": "Lo habitual de cada especie en el Merca según el registro del 13-11 al 1-12-2026. media: 0 = nada, 1 = poco, 2 = bien. senal: tiempo medio de esos días (0 a 1). La app usa el registro del móvil si tiene 5 días o más; esto lo usa el aviso de Telegram.",
+    "boqueron_gordo": {"media":0.3,"senal":0.29,"dias":10},
+    "boqueron": {"media":1.55,"senal":0.49,"dias":11},
+    "sardina_gorda": {"media":0.9,"senal":0.21,"dias":10},
+    "sardina": {"media":0.09,"senal":0.35,"dias":11},
+    "bacaladilla": {"media":1.36,"senal":0.79,"dias":11},
+    "pijota": {"media":1.18,"senal":0.79,"dias":11},
+    "salmonete": {"media":1.64,"senal":0.94,"dias":11},
+    "almeja": {"media":1.73,"senal":0.42,"dias":11},
+    "pescada": {"media":0.9,"senal":0.79,"dias":10},
+    "gamba": {"media":1.6,"senal":0.98,"dias":10}
+  },
+
   "vedas": {
     "_ayuda": "Fechas 'AAAA-MM-DD' (una vez) o 'MM-DD' (se repite cada año). 'hasta': null = hasta nueva resolución. 'especie' (opcional): solo afecta a esa especie. 'validaHasta' (opcional): la norma deja de aplicarse después de esa fecha.",
     "lista": [
@@ -65,7 +79,6 @@
       {"zonas": ["huelva", "cadiz"], "arte": "cerco", "especie": "sardina", "desde": "2026-11-03", "hasta": "2027-02-02", "motivo": "parada de la sardina en el Golfo de Cádiz", "fuente": "BOE-A-2026-6300 (cierre 2 nov 2026 y 3 meses de parada; reapertura según nueva resolución)"},
       {"zonas": ["huelva", "cadiz"], "arte": "cerco", "especie": "sardina_gorda", "desde": "2026-11-03", "hasta": "2027-02-02", "motivo": "parada de la sardina en el Golfo de Cádiz", "fuente": "BOE-A-2026-6300 (cierre 2 nov 2026 y 3 meses de parada; reapertura según nueva resolución)"},
       {"zonas": ["galicia", "lugo", "asturias", "cantabrico", "euskadi"], "arte": "cerco", "especie": "sardina", "desde": "2026-08-01", "hasta": null, "motivo": "sardina cerrada en Cantábrico y Noroeste por cuota agotada", "fuente": "Nota de prensa MAPA 29-07-2026 (cierre 1 ago 2026). Reabre con la campaña 2027: fecha por confirmar"},
-      {"zonas": ["galicia", "lugo", "asturias", "cantabrico", "euskadi"], "arte": "cerco", "especie": "sardina_gorda", "desde": "2026-08-01", "hasta": null, "motivo": "sardina cerrada en Cantábrico y Noroeste por cuota agotada", "fuente": "Nota de prensa MAPA 29-07-2026 (cierre 1 ago 2026). Reabre con la campaña 2027: fecha por confirmar"},
       {"zonas": ["malaga"], "arte": "cerco", "desde": "03-15", "hasta": "05-15", "validaHasta": "2027-12-31", "motivo": "veda del cerco en Málaga", "fuente": "Orden APA/1178/2026 (BOE-A-2026-23366), anexo i)"},
       {"zonas": ["barcelona"], "arte": "cerco", "desde": "11-09", "hasta": "01-08", "validaHasta": "2027-12-31", "motivo": "veda del cerco en Barcelona", "fuente": "Orden APA/1178/2026 (BOE-A-2026-23366), anexo b)"},
       {"zonas": ["barcelona"], "arte": "cerco", "desde": "03-30", "hasta": "04-14", "validaHasta": "2027-12-31", "motivo": "veda del cerco en Barcelona", "fuente": "Orden APA/1178/2026 (BOE-A-2026-23366), anexo b)"},

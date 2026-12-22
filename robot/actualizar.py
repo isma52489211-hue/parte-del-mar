@@ -24,6 +24,8 @@ from zoneinfo import ZoneInfo
 ZONA_HORARIA = ZoneInfo("Europe/Madrid")
 DIAS = 4   # ayer (lo que se compra de madrugada), hoy y los dos días siguientes
 SALIDA = os.path.join(os.path.dirname(__file__), "..", "datos.json")
+HISTORICO = os.path.join(os.path.dirname(__file__), "..", "historico.json")
+DIAS_HISTORICO = 400
 
 # MET Norway pide identificarse: nombre de la app y dónde contactar
 USER_AGENT = "parte-del-mar github.com/isma52489211-hue/parte-del-mar"
@@ -144,6 +146,27 @@ def datos_anteriores():
         return {}
 
 
+def guardar_historico(zonas):
+    """Apunta el tiempo de cada día ya empezado: { fecha: { zona: [viento, ola] } }.
+
+    La app lo cruza con el registro de Mercacórdoba para saber qué es lo habitual.
+    """
+    try:
+        with open(HISTORICO, encoding="utf-8") as archivo:
+            historico = json.load(archivo)
+    except FileNotFoundError:
+        historico = {}
+    hoy = datetime.now(ZONA_HORARIA).date().isoformat()
+    for zona_id, dias in zonas.items():
+        for d in dias:
+            if d["fecha"] <= hoy and d["viento"] is not None and d["ola"] is not None:
+                historico.setdefault(d["fecha"], {})[zona_id] = [d["viento"], d["ola"]]
+    ultimas = sorted(historico)[-DIAS_HISTORICO:]
+    with open(HISTORICO, "w", encoding="utf-8") as archivo:
+        archivo.write("{\n" + ",\n".join(
+            f"{json.dumps(f)}: {json.dumps(historico[f], separators=(',', ':'))}" for f in ultimas) + "\n}\n")
+
+
 # ---------------------------------------------------------------------------
 
 def main():
@@ -198,6 +221,7 @@ def main():
 
     with open(SALIDA, "w", encoding="utf-8") as archivo:
         json.dump(resultado, archivo, ensure_ascii=False, indent=1)
+    guardar_historico(resultado["zonas"])
     print("Errores:", len(resultado["errores"]))
     for e in resultado["errores"]:
         print(" -", e)

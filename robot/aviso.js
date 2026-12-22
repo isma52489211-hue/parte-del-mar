@@ -53,10 +53,12 @@ function desfaseMadrid() {
 }
 
 // Especies que casi no llegarán un día (para el consejo de comprar de más)
+// Solo si empeora respecto al día anterior: lo que casi nunca llega no es noticia
 function escasas(fecha) {
   return L.ESPECIES.filter(e => {
     const o = L.ofertaEspecie(e, datos.zonas, fecha);
-    return o && o.nivel === "nada";
+    const antes = L.ofertaEspecie(e, datos.zonas, L.sumarDias(fecha, -1));
+    return o && antes && o.nivel === "nada" && antes.nivel !== "nada";
   }).map(e => e.nombre.toLowerCase());
 }
 
